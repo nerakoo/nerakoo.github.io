@@ -18,7 +18,43 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      z-index: -2;
+    }
+
+    .meteors {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
       z-index: -1;
+    }
+
+    .meteor {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 6px 1px #c4deff;
+      animation: shoot 800ms linear both;
+    }
+
+    .meteor::before {
+      content: "";
+      position: absolute;
+      top: 0.5px;
+      right: 50%;
+      width: var(--tail);
+      height: 2px;
+      border-radius: 50%;
+      background: linear-gradient(90deg, transparent, #a9cbff70 65%, #f0f8ff);
+    }
+
+    @keyframes shoot {
+      from { opacity: 0; transform: rotate(var(--angle)) translateX(0); }
+      15% { opacity: 1; }
+      60% { opacity: 0.9; }
+      to { opacity: 0; transform: rotate(var(--angle)) translateX(var(--travel)); }
     }
 
     .intro {
@@ -81,6 +117,7 @@
   <video class="sky" autoplay muted loop playsinline poster="./video/starry-sky.jpg" aria-hidden="true">
     <source src="./video/Starry%20Sky.mp4" type="video/mp4">
   </video>
+  <div class="meteors" aria-hidden="true"></div>
   <main class="intro">
     <img src="./image/image.png" width="205" height="150" alt="Anime girl wearing a flower crown">
     <h2>^(*￣(oo)￣*)^</h2>
@@ -90,5 +127,31 @@
     <p>You probably expected me to say something, but this little pig is too lazy...</p>
     <a class="button" href="./"><span>Visit my homepage ^(*￣(oo)￣*)^</span></a>
   </main>
+  <script>
+    const meteorLayer = document.querySelector(".meteors");
+    const card = document.querySelector(".intro");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let lastMeteor = -Infinity;
+
+    document.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse" || reducedMotion.matches || card.contains(event.target)) return;
+
+      const now = performance.now();
+      if (now - lastMeteor < 380) return;
+      lastMeteor = now;
+
+      const meteor = document.createElement("span");
+      const slope = 20 + Math.random() * 14;
+      const angle = event.clientX < window.innerWidth / 3 ? slope : 180 - slope;
+      meteor.className = "meteor";
+      meteor.style.left = event.clientX + "px";
+      meteor.style.top = Math.max(0, event.clientY - 12) + "px";
+      meteor.style.setProperty("--angle", angle + "deg");
+      meteor.style.setProperty("--tail", (50 + Math.random() * 45) + "px");
+      meteor.style.setProperty("--travel", (180 + Math.random() * 110) + "px");
+      meteor.addEventListener("animationend", () => meteor.remove(), { once: true });
+      meteorLayer.append(meteor);
+    }, { passive: true });
+  </script>
 </body>
 </html>
