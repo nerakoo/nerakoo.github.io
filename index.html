@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>^(*￣(oo)￣)^ 的猪窝</title>
+  <link rel="icon" href="./image/intro.jpg">
+  <style>
+    body {
+      margin: 0;
+      background: #050b21;
+      color: white;
+    }
+
+    .sky {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    .intro {
+      width: clamp(310px, 25%, 32rem);
+      max-width: calc(100% - 2rem);
+      margin: 12vw auto 2rem;
+      background: rgba(192, 192, 192, 0.3);
+      text-align: center;
+    }
+
+    .intro img {
+      max-width: 100%;
+      object-fit: fill;
+    }
+
+    .button {
+      display: inline-block;
+      box-sizing: border-box;
+      width: 92%;
+      margin: 5px;
+      padding: 20px;
+      border-radius: 4px;
+      background: #f4511e;
+      color: white;
+      font: 14px Arial, sans-serif;
+      text-decoration: none;
+      transition: box-shadow 0.5s;
+    }
+
+    .button span {
+      position: relative;
+      display: inline-block;
+      transition: padding-right 0.5s;
+    }
+
+    .button span::after {
+      content: "»";
+      position: absolute;
+      right: -20px;
+      opacity: 0;
+      transition: right 0.5s, opacity 0.5s;
+    }
+
+    .button:is(:hover, :focus-visible) {
+      box-shadow: 0 12px 16px rgba(0, 0, 0, 0.24), 0 17px 50px rgba(0, 0, 0, 0.19);
+    }
+
+    .button:is(:hover, :focus-visible) span {
+      padding-right: 25px;
+    }
+
+    .button:is(:hover, :focus-visible) span::after {
+      right: 0;
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <video class="sky" autoplay muted loop playsinline poster="./video/starry-sky.jpg" aria-hidden="true">
+    <source src="./video/Starry%20Sky.mp4" type="video/mp4">
+  </video>
+  <audio src="./music/bgmusic.mp3" autoplay loop preload="none"></audio>
+  <main class="intro">
+    <img src="./image/image.png" width="205" height="150" alt="花冠少女头像">
+    <h2>^(*￣(oo)￣*)^</h2>
+    <hr>
+    <h4>欢迎来到可爱的猪窝</h4>
+    <hr>
+    <p>你也许觉得我会说些什么，但是猪实在是太懒了......</p>
+    <a class="button" href="./"><span>点击进入^(*￣(oo)￣*)^的主页</span></a>
+  </main>
+</body>
+</html>
